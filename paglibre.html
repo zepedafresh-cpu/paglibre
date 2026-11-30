@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piedra, Papel o Tijera PRO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 1. IMAGEN BANNER - PEGA TU RUTA AQUÍ -->
+        <!-- Ejemplo: src="imagenes/banner.jpg" -->
+        <img id="img-banner" class="img-banner" src="" alt="" onerror="this.style.display='none'">
+
+        <header>
+            <h1>✊✋✌️ Piedra, Papel o Tijera <span>PRO</span></h1>
+            <p class="subtitulo">Con IA, estadísticas y niveles de dificultad</p>
+        </header>
+
+        <div class="config">
+            <div>
+                <label>Dificultad:</label>
+                <select id="dificultad" onchange="cambiarConfig()">
+                    <option value="facil">😊 Fácil - Aleatoria</option>
+                    <option value="normal" selected>😐 Normal - Equilibrada</option>
+                    <option value="dificil">😈 Difícil - Te analiza</option>
+                </select>
+            </div>
+            <div>
+                <label>Modo de juego:</label>
+                <select id="modo" onchange="cambiarConfig()">
+                    <option value="3">Mejor de 3</option>
+                    <option value="5" selected>Mejor de 5</option>
+                    <option value="7">Mejor de 7</option>
+                </select>
+            </div>
+            <button class="btn-sonido" id="btn-sonido" onclick="toggleSonido()">🔊 Sonido: ON</button>
+        </div>
+
+        <div class="marcador">
+            <div class="jugador">
+                <!-- 2. TU FOTO - PEGA TU RUTA AQUÍ -->
+                <!-- Ejemplo: src="imagenes/mi-foto.jpg" -->
+                <img id="img-tu" class="img-avatar" src="" alt="" onerror="this.style.display='none'">
+                <div class="avatar">🧑 Tú</div>
+                <p id="puntos-tu">0</p>
+                <span id="racha-tu">Racha: 0</span>
+            </div>
+            <div class="centro">
+                <div class="vs">VS</div>
+                <div id="ronda">Ronda 1</div>
+            </div>
+            <div class="jugador">
+                <!-- 3. FOTO DE LA COMPU - PEGA TU RUTA AQUÍ -->
+                <!-- Ejemplo: src="imagenes/robot.png" -->
+                <img id="img-compu" class="img-avatar" src="" alt="" onerror="this.style.display='none'">
+                <div class="avatar">🤖 Compu</div>
+                <p id="puntos-compu">0</p>
+                <span id="racha-compu">Racha: 0</span>
+            </div>
+        </div>
+
+        <div class="arena">
+            <div class="mano" id="mano-tu">❓</div>
+            <div class="resultado" id="resultado">Elige tu jugada 👇</div>
+            <div class="mano" id="mano-compu">❓</div>
+        </div>
+
+        <!-- 4. IMAGEN DE PREMIO - PEGA TU RUTA AQUÍ -->
+        <!-- Ejemplo: src="imagenes/trofeo.png" -->
+        <!-- Se muestra solo cuando ganas la partida -->
+        <div class="premio-contenedor">
+            <img id="img-premio" class="img-premio" src="" alt="" onerror="this.style.display='none'">
+        </div>
+
+        <div class="eleccion-texto">
+            <p id="eleccion-tu">Tú: -</p>
+            <p id="eleccion-compu">Compu: -</p>
+        </div>
+
+        <div class="botones">
+            <button onclick="jugar('piedra')">✊<br>Piedra</button>
+            <button onclick="jugar('papel')">✋<br>Papel</button>
+            <button onclick="jugar('tijera')">✌️<br>Tijera</button>
+        </div>
+
+        <div class="stats">
+            <h3>📊 Tus Estadísticas Guardadas</h3>
+            <div class="stats-grid">
+                <div><strong id="stat-victorias">0</strong><span>Victorias</span></div>
+                <div><strong id="stat-derrotas">0</strong><span>Derrotas</span></div>
+                <div><strong id="stat-empates">0</strong><span>Empates</span></div>
+                <div><strong id="stat-porcentaje">0%</strong><span>% Victoria</span></div>
+            </div>
+            <div class="barra">
+                <div id="barra-progreso" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <div class="historial">
+            <h3>📜 Historial <button onclick="limpiarHistorial()">Limpiar</button></h3>
+            <ul id="lista-historial">
+                <li class="vacio">Aún no hay jugadas...</li>
+            </ul>
+        </div>
+
+        <div class="acciones">
+            <button class="reiniciar" onclick="reiniciarPartida()">🔄 Nueva Partida</button>
+            <button class="borrar" onclick="borrarEstadisticas()">🗑️ Borrar Estadísticas</button>
+        </div>
+        <p class="creditos">Hecho con HTML, CSS y JavaScript | LocalStorage + IA predictiva</p>
+    </div>
+    <script src="script1.js"></script>
+</body>
+</html>
